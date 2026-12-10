@@ -5,5 +5,6 @@
     {"type": "SELL", "coin": "ETH", "amount": 0.5},
     {"type": "BUY", "coin": "SOL", "amount": 10},
     {"type": "TRANSFER", "coin": "BTC", "amount": 1},
-    {"type": "BUY", "coin": "BNB", "amount": -5}
+    {"type": "BUY", "coin": "BNB", "amount": -5},
+    {"type": "BUY", "coin": "DOGE", "amount": 8}
 ]
