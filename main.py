@@ -1,23 +1,8 @@
 import json
+import validator
 
 with open("transactions.json", "r") as file:
     transactions = json.load(file)
-
-def validate_transaction(transaction):
-    if not isinstance(transaction, dict):
-        return False
-    if "type" not in transaction or "coin" not in transaction or "amount" not in transaction:
-        return False
-    if transaction["type"] not in ["BUY", "SELL"]:
-        return False
-
-    if not isinstance(transaction["coin"], str) or not transaction["coin"].strip():
-        return False
-    
-    if isinstance(transaction["amount"], bool) or not isinstance(transaction["amount"], (int, float)) or transaction["amount"] <= 0:
-        return False
-
-    return True
 
 def analyze_transactions(transactions):
     totals = {}
@@ -25,7 +10,7 @@ def analyze_transactions(transactions):
     invalid_count = 0
     
     for transaction in transactions:
-        is_valid = validate_transaction(transaction)
+        is_valid = validator.validate_transaction(transaction)
         if(is_valid):
             coin = transaction['coin'].upper()
             transaction_type = transaction['type'].lower()
